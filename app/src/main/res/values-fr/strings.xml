@@ -514,7 +514,7 @@
     <string name="apps_setup_login_ready">%1$s login saved — now reachable on your network</string>
     <string name="apps_setup_login_restarting">%1$s login saved; finishing network startup</string>
     <string name="settings_coloros">Optimisation Universelle (Tous Android)</string>
-    <string name="settings_coloros_body">Optimiser la batterie et l'arrière-plan sur tout smartphone/tablette</string>
+    <string name="settings_coloros_body">Optimiser la batterie et l\'arrière-plan sur tout smartphone/tablette</string>
     <string name="settings_coloros_sheet_body">Pour garantir un serveur 24h/24 sur tout appareil (Oppo, Samsung, Xiaomi, Huawei, Pixel, Tablette) :</string>
     <string name="coloros_tip">1. Infos appli → Utilisation de la batterie → Autoriser l\'activité en arrière-plan\n2. Infos appli → Utilisation de la batterie → Autoriser le démarrage automatique\n3. Écran des applications récentes → Appuyez sur ⋮ sur Homedroid → Verrouiller\n4. Batterie → Santé de la batterie → Activer la limite de charge à 80 %</string>
     <string name="coloros_open_settings">Ouvrir les infos de l\'application</string>
