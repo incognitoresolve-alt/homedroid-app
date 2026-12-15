@@ -102,7 +102,7 @@ class LocaleCoreTest {
     }
 
     @Test fun offeredKeepsAStableOrder() {
-        assertEquals(listOf(LocaleCore.SYSTEM, LocaleCore.ENGLISH, LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.ARABIC, LocaleCore.TRADITIONAL_CHINESE, LocaleCore.SPANISH, LocaleCore.RUSSIAN), LocaleCore.offered)
+        assertEquals(listOf(LocaleCore.SYSTEM, LocaleCore.ENGLISH, LocaleCore.FRENCH, LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.ARABIC, LocaleCore.TRADITIONAL_CHINESE, LocaleCore.SPANISH, LocaleCore.RUSSIAN), LocaleCore.offered)
     }
 
     @Test fun englishIsTheDefaultAndPortugueseBrazilRemainsSelectable() {

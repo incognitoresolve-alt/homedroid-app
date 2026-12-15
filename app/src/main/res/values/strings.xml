@@ -516,6 +516,6 @@
     <string name="settings_coloros">ColorOS optimization (Oppo)</string>
     <string name="settings_coloros_body">Prevent Oppo from stopping the server in the background</string>
     <string name="settings_coloros_sheet_body">ColorOS closes background servers aggressively. Apply these 4 settings on your Oppo phone:</string>
-    <string name="coloros_tip">1. App info → Battery usage → Allow background activity\n2. App info → Battery usage → Allow auto-launch\n3. Recent apps screen → Tap ⋮ on Homedroid → Lock\n4. Battery → Battery health → Enable 80% charging limit</string>
+    <string name="coloros_tip">1. App info → Battery usage → Allow background activity\n2. App info → Battery usage → Allow auto-launch\n3. Recent apps screen → Tap ⋮ on Homedroid → Lock\n4. Battery → Battery health → Enable the charge limit of 80%</string>
     <string name="coloros_open_settings">Open App info</string>
 </resources>

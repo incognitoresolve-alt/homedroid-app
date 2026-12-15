@@ -518,4 +518,10 @@
     <string name="apps_setup_login_err_unsupported">%1$s не поддерживает настройку входа здесь</string>
     <string name="apps_setup_login_ready">Вход в %1$s сохранён — теперь доступен в вашей сети</string>
     <string name="apps_setup_login_restarting">Вход в %1$s сохранён; завершаем запуск сети</string>
+    <string name="settings_language_french">Французский</string>
+    <string name="settings_coloros">Оптимизация ColorOS (Oppo)</string>
+    <string name="settings_coloros_body">Не давайте Oppo останавливать сервер в фоновом режиме</string>
+    <string name="settings_coloros_sheet_body">ColorOS агрессивно закрывает фоновые серверы. Примените эти 4 настройки на телефоне Oppo:</string>
+    <string name="coloros_tip">1. О приложении → Использование батареи → Разрешить работу в фоне\n2. О приложении → Использование батареи → Разрешить автозапуск\n3. Экран недавних приложений → Нажмите ⋮ на Homedroid → Закрепить\n4. Батарея → Состояние батареи → Включить ограничение зарядки 80%</string>
+    <string name="coloros_open_settings">Открыть сведения о приложении</string>
 </resources>

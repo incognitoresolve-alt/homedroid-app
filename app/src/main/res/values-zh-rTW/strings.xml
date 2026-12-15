@@ -509,4 +509,10 @@
     <string name="apps_setup_login_err_unsupported">%1$s 不支援在這裡設定登入資料</string>
     <string name="apps_setup_login_ready">已儲存 %1$s 的登入資料，現在可以從你的網路連線</string>
     <string name="apps_setup_login_restarting">已儲存 %1$s 的登入資料，正在完成網路啟動</string>
+    <string name="settings_language_french">法文</string>
+    <string name="settings_coloros">ColorOS 最佳化 (Oppo)</string>
+    <string name="settings_coloros_body">避免 Oppo 在背景停止伺服器</string>
+    <string name="settings_coloros_sheet_body">ColorOS 會積極關閉背景伺服器。請在您的 Oppo 手機上套用這 4 項設定：</string>
+    <string name="coloros_tip">1. 應用程式資訊 → 電池用量 → 允許背景活動\n2. 應用程式資訊 → 電池用量 → 允許自動啟動\n3. 最近應用程式畫面 → 點選 Homedroid 上的 ⋮ → 鎖定\n4. 電池 → 電池健康度 → 啟用 80% 充電上限</string>
+    <string name="coloros_open_settings">開啟應用程式資訊</string>
 </resources>

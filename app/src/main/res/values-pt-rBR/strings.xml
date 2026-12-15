@@ -503,4 +503,10 @@
     <string name="apps_setup_login_err_unsupported">O %1$s não oferece configuração de login por aqui</string>
     <string name="apps_setup_login_ready">Login do %1$s salvo — já acessível na sua rede</string>
     <string name="apps_setup_login_restarting">Login do %1$s salvo; concluindo inicialização na rede</string>
+    <string name="settings_language_french">Francês</string>
+    <string name="settings_coloros">Otimização do ColorOS (Oppo)</string>
+    <string name="settings_coloros_body">Impedir que a Oppo pare o servidor em segundo plano</string>
+    <string name="settings_coloros_sheet_body">O ColorOS fecha servidores em segundo plano de forma agressiva. Aplique estas 4 configurações no seu telefone Oppo:</string>
+    <string name="coloros_tip">1. Informações do app → Uso da bateria → Permitir atividade em segundo plano\n2. Informações do app → Uso da bateria → Permitir inicialização automática\n3. Tela de apps recentes → Toque em ⋮ no Homedroid → Bloquear\n4. Bateria → Saúde da bateria → Ativar limite de carga de 80%</string>
+    <string name="coloros_open_settings">Abrir informações do app</string>
 </resources>

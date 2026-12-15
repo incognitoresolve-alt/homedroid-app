@@ -525,4 +525,10 @@
     <string name="apps_fireshare_resource_note">نحو 200 MB في وضع الخمول؛ ويستهلك إنشاء الصور المصغّرة والمعاينات المحوّلة نواة معالجة لبعض الوقت.</string>
     <string name="apps_opentubex_sync_description">خادم مزامنة لتطبيق OpenTubeX. يُبقي الاشتراكات وقوائم التشغيل وسجل المشاهدة والإعدادات متطابقة على جميع أجهزتك؛ ويشفّرها التطبيق قبل أن تغادر الجهاز. في OpenTubeX، اضبط خادم المزامنة على عنوان هذا الهاتف والمنفذ 8180، مثل http://192.168.1.20:8180، ثم أنشئ حسابًا.</string>
     <string name="apps_opentubex_sync_resource_note">نحو 21 MB في وضع الخمول؛ وتستخدم المزامنة قليلًا من المعالج لبرهة.</string>
+    <string name="settings_language_french">الفرنسية</string>
+    <string name="settings_coloros">تحسين ColorOS (Oppo)</string>
+    <string name="settings_coloros_body">منع Oppo من إيقاف الخادم في الخلفية</string>
+    <string name="settings_coloros_sheet_body">يغلق ColorOS الخوادم في الخلفية بقوة. طبّق هذه الإعدادات الأربعة على هاتف Oppo:</string>
+    <string name="coloros_tip">1. معلومات التطبيق → استخدام البطارية → السماح بالنشاط في الخلفية\n2. معلومات التطبيق → استخدام البطارية → السماح بالتشغيل التلقائي\n3. شاشة التطبيقات الحديثة → اضغط على ⋮ في Homedroid → قفل\n4. البطارية → صحة البطارية → تفعيل حد الشحن 80%</string>
+    <string name="coloros_open_settings">فتح معلومات التطبيق</string>
 </resources>
