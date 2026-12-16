@@ -9,7 +9,8 @@ class LocaleCoreTest {
         assertEquals(LocaleCore.SYSTEM, LocaleCore.normalize(null))
         assertEquals(LocaleCore.SYSTEM, LocaleCore.normalize(""))
         assertEquals(LocaleCore.SYSTEM, LocaleCore.normalize("auto"))
-        assertEquals(LocaleCore.SYSTEM, LocaleCore.normalize("fr-FR"))
+        assertEquals(LocaleCore.FRENCH, LocaleCore.normalize("fr-FR"))
+        assertEquals(LocaleCore.FRENCH, LocaleCore.normalize(" Français "))
         assertEquals(LocaleCore.ENGLISH, LocaleCore.normalize("EN"))
         assertEquals(LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.normalize("pt_br"))
         assertEquals(LocaleCore.PORTUGUESE_BRAZIL, LocaleCore.normalize("pt-PT"))
@@ -83,7 +84,8 @@ class LocaleCoreTest {
         assertTrue(LocaleCore.supported("es-419"))
         assertTrue(LocaleCore.supported("ru"))
         assertTrue(LocaleCore.supported("ru-RU"))
-        assertFalse(LocaleCore.supported("fr"))
+        assertTrue(LocaleCore.supported("fr"))
+        assertTrue(LocaleCore.supported("fr-FR"))
         assertFalse(LocaleCore.supported(null))
     }
 
