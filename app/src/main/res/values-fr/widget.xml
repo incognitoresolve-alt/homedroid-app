@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_status_label">Statut Homedroid</string>
+    <string name="widget_clock_label">Horloge Dock</string>
+    <string name="widget_clock_description">Une horloge avec l\'état de votre serveur. Touchez pour ouvrir le mode Dock.</string>
+    <string name="dock_dream_label">Dock Homedroid</string>
+</resources>

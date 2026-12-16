@@ -97,25 +97,32 @@ def check_payload(app_id, field, script, errors, warnings):
 
 
 def check_i18n(root, errors, warnings):
-    base = os.path.join(root, "app/src/main/res/values/strings.xml")
-    if not os.path.exists(base):
-        errors.append("default strings.xml is missing")
-        return
-    default = dict(STRING_RE.findall(read(base)))
-    for path in sorted(glob.glob(os.path.join(root, "app/src/main/res/values-*/strings.xml"))):
-        locale = re.search(r"values-([^/]+)", path).group(1)
-        if locale.startswith("night") or locale.startswith("v"):
+    res = os.path.join(root, "app/src/main/res")
+    for name in ("strings.xml", "widget.xml"):
+        base = os.path.join(res, "values", name)
+        if not os.path.exists(base):
+            if name == "strings.xml":
+                errors.append("default strings.xml is missing")
             continue
-        catalog = dict(STRING_RE.findall(read(path)))
-        missing = sorted(set(default) - set(catalog))
-        extra = sorted(set(catalog) - set(default))
-        if missing:
-            errors.append("%s misses %d strings: %s" % (locale, len(missing), ", ".join(missing[:6])))
-        if extra:
-            errors.append("%s has %d unknown strings: %s" % (locale, len(extra), ", ".join(extra[:6])))
-        for key in set(default) & set(catalog):
-            if placeholders(catalog[key]) != placeholders(default[key]):
-                errors.append("%s.%s changed its format placeholders" % (locale, key))
+        default = dict(STRING_RE.findall(read(base)))
+        if not default:
+            continue
+        for directory in sorted(glob.glob(os.path.join(res, "values-*"))):
+            locale = os.path.basename(directory)[len("values-"):]
+            if locale.startswith("night") or locale.startswith("v"):
+                continue
+            path = os.path.join(directory, name)
+            catalog = dict(STRING_RE.findall(read(path))) if os.path.exists(path) else {}
+            label = "%s/%s" % (name, locale)
+            missing = sorted(set(default) - set(catalog))
+            extra = sorted(set(catalog) - set(default))
+            if missing:
+                errors.append("%s misses %d strings: %s" % (label, len(missing), ", ".join(missing[:6])))
+            if extra:
+                errors.append("%s has %d unknown strings: %s" % (label, len(extra), ", ".join(extra[:6])))
+            for key in set(default) & set(catalog):
+                if placeholders(catalog[key]) != placeholders(default[key]):
+                    errors.append("%s.%s changed its format placeholders" % (label, key))
 
 
 def check_resources(root, apps, errors, warnings):
