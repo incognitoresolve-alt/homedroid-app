@@ -33,7 +33,8 @@ class AiConfig(ctx: Context) {
      * program on the phone or a tailnet peer can't use the model by connecting to 127.0.0.1:8091.
      */
     val localKey: String
-        get() = prefs.getString("local_key", null) ?: newKey().also { prefs.edit().putString("local_key", it).commit() }
+        get() = prefs.getString("local_key", null)?.takeUnless(AiCore::isLeakedKey)
+            ?: newKey().also { prefs.edit().putString("local_key", it).commit() }
 
     var providers: List<Provider>
         get() = try {

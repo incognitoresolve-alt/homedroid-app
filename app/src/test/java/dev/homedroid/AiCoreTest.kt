@@ -5,6 +5,11 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AiCoreTest {
+    @Test fun leakedLocalKeyIsDetected() {
+        assertTrue(AiCore.isLeakedKey("hd-840e2f253e577a14497749103d450d9f18a04640"))
+        assertFalse(AiCore.isLeakedKey("hd-" + "0".repeat(40)))
+    }
+
     private val openai = Provider("openai", "openai", "OpenAI", AiCore.baseUrl("openai", ""), "sk-1", listOf("gpt-4o-mini"))
     private val ollama = Provider("pc", "compatible", "PC", AiCore.baseUrl("compatible", "http://192.168.1.10:11434/v1/"), "", listOf("llama3.1:8b"))
     private val providers = listOf(openai, ollama)

@@ -210,6 +210,7 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
         File(meta, "proc/meminfo").writeText(meminfo())
         writeFfmpegShim()
         writeMediaStack()
+        writeBorisMind()
         writeHelpers()
     }
 
@@ -219,6 +220,13 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
         f.parentFile!!.mkdirs()
         ctx.assets.open("media-stack.sh").use { input -> f.outputStream().use { input.copyTo(it) } }
         f.setExecutable(true, false)
+    }
+
+    /** BorisMind's server, refreshed on every start so an APK update also updates the module. */
+    private fun writeBorisMind() {
+        val f = File(root, BORISMIND.removePrefix("/"))
+        f.parentFile!!.mkdirs()
+        ctx.assets.open("borismind.py").use { input -> f.outputStream().use { input.copyTo(it) } }
     }
 
     /** Helper scripts bound into OCI app containers that need Homedroid bootstrap logic. */
@@ -367,6 +375,7 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
         /** Path of the FFmpeg shim inside Alpine; see [writeFfmpegShim]. */
         const val FFMPEG_SHIM = "/usr/local/lib/homedroid/ffmpeg"
         const val MEDIA_STACK = "/usr/local/lib/homedroid/media-stack"
+        const val BORISMIND = "/usr/local/lib/homedroid/borismind.py"
         const val AUDIOBOOKSHELF_BOOTSTRAP = "audiobookshelf-bootstrap.cjs"
 
         val BASE_ENV = mapOf(

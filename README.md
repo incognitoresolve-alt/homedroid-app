@@ -7,6 +7,10 @@
 
 # Homedroid: turn an old Android phone into a home server
 
+> **Fork notice.** This repository is a modified copy of [sudiptacmd/homedroid](https://github.com/sudiptacmd/homedroid) (GPL-3.0).
+> It adds the BorisMind module (local AI agent, token-protected), a French translation and a command palette.
+> Badges and download links below point to the original project.
+
 [![Release](https://img.shields.io/github/v/release/sudiptacmd/homedroid?include_prereleases&label=release&color=2ea043)](https://github.com/sudiptacmd/homedroid/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/sudiptacmd/homedroid/build.yml?branch=main)](https://github.com/sudiptacmd/homedroid/actions/workflows/build.yml)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-3ddc84)](LICENSE)

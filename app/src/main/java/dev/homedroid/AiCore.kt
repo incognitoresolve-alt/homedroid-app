@@ -53,6 +53,13 @@ object AiCore {
     const val PORT = 8090
     const val LOCAL_PORT = 8091
 
+    /** SHA-256 of local keys that were published by mistake; a phone holding one gets a new key. */
+    private val LEAKED_KEY_HASHES = setOf("67a266b21d6299547312adf60e8b2c196dec356ef8f113768384e13093cc1413")
+
+    fun isLeakedKey(key: String): Boolean =
+        java.security.MessageDigest.getInstance("SHA-256").digest(key.toByteArray())
+            .joinToString("") { "%02x".format(it) } in LEAKED_KEY_HASHES
+
     private const val HF = "https://huggingface.co"
     val CATALOG = listOf(
         LocalModel("qwen2.5-0.5b", "Qwen2.5 0.5B Instruct", "$HF/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf",
