@@ -19,8 +19,8 @@ class AppsTest {
         val ai = byId.getValue("ai-code-studio")
         assertEquals(8092, ai.port)
         assertEquals(listOf("/var/lib/ai-code-studio"), ai.data)
-        val aiSrc = String(java.util.Base64.getDecoder().decode(
-            ai.install.substringAfter("echo '").substringBefore("' | base64 -d")))
+        val aiSrc = listOf(File("src/main/assets/borismind.py"), File("app/src/main/assets/borismind.py")).first(File::isFile).readText()
+        assertEquals(listOf("/usr/bin/python3", Alpine.BORISMIND), ai.run)
         assertTrue("ai-code-studio's srv.py must contain real code, not a single comment line", aiSrc.lines().size > 100)
         assertTrue(aiSrc.contains("ThreadingHTTPServer"))
         assertEquals(8093, byId.getValue("animation-studio").port)
