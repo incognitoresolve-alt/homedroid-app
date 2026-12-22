@@ -99,3 +99,12 @@ test('apps declaring authSetup specify a valid driver and required config', () =
     }
   }
 });
+
+test('btc-solo keeps the wallet on update and installs a page Python can parse', () => {
+  const {spawnSync} = require('node:child_process');
+  const {install} = catalog.find(a => a.id === 'btc-solo');
+  assert.match(install, /\[ -f \/var\/lib\/btc-solo\/config\.json \] \|\|/);
+  const page = install.split("<<'PY'\n")[1].split('\nPY\n')[0];
+  const r = spawnSync('python3', ['-c', 'import ast,sys; ast.parse(sys.stdin.read())'], {input: page, encoding: 'utf8'});
+  if (!r.error) assert.equal(r.status, 0, r.stderr);
+});

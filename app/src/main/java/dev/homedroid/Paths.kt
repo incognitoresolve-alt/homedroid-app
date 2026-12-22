@@ -54,7 +54,9 @@ class Paths(ctx: Context) {
         }
         if (!caddyfile.exists()) caddyfile.writeText(CaddyConfigCore.default(caddyAdminSocket.path))
         else CaddyConfigCore.migrate(caddyfile.readText(), caddyAdminSocket.path)?.let { caddyfile.writeText(it) }
-        File(www, "index.html").let { if (!it.exists()) it.writeText(DEFAULT_INDEX) }
+        File(www, "index.html").let {
+            if (PathsCore.needsWelcomePage(if (it.exists()) it.readText() else null)) it.writeText(PathsCore.WELCOME_PAGE)
+        }
         if (!authorizedKeys.exists()) authorizedKeys.writeText("")
     }
 
@@ -116,9 +118,5 @@ class Paths(ctx: Context) {
         /** Command name to bundled binary; tailscaled is also the CLI when run as "tailscale". */
         val TOOLS = listOf("sshd", "caddy", "cloudflared", "proot", "tailscaled").associateWith { it } +
             ("tailscale" to "tailscaled")
-
-        private const val DEFAULT_INDEX =
-            "<!doctype html><title>Homedroid</title><h1>It works!</h1>" +
-                "<p>Served by Caddy from an Android phone. Edit ~/www over SFTP.</p>\n"
     }
 }
