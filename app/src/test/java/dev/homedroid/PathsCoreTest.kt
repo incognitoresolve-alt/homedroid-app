@@ -12,6 +12,14 @@ import java.nio.file.Files
 class PathsCoreTest {
     @Rule @JvmField val tmp = TemporaryFolder()
 
+    @Test fun welcomePageReplacesOnlyAMissingOrUntouchedIndex() {
+        assertTrue(PathsCore.needsWelcomePage(null))
+        assertTrue(PathsCore.needsWelcomePage(PathsCore.OLD_INDEX))
+        assertFalse(PathsCore.needsWelcomePage(PathsCore.OLD_INDEX + "<p>Mon site</p>"))
+        assertFalse(PathsCore.needsWelcomePage(PathsCore.WELCOME_PAGE))
+        assertTrue(PathsCore.WELCOME_PAGE.startsWith("<!doctype html>"))
+    }
+
     @Test fun createsMissingSymlink() {
         val bin = tmp.newFolder("bin")
         val target = tmp.newFile("libtailscaled.so").path

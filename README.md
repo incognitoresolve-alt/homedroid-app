@@ -277,7 +277,7 @@ each module card, and the phone app on each app.
 | OpenTubeX Sync | 20–40 MB | low | About 21 MB idle; a sync uses a little CPU for a moment. |
 | Universal Device Turbo | 20–50 MB | low | Runs a periodic tuning pass and an ADB helper; idle between runs. |
 | Trading Suite Pro | 300–700 MB | medium | Freqtrade keeps market data in memory; strategies and backtests keep a core busy. |
-| Bitcoin Solo Cluster | 20–60 MB | high | The miner keeps every core busy while it runs; memory stays small. |
+| Bitcoin Solo | 20–60 MB | high | The miner keeps every core busy while it runs; memory stays small. |
 | Studio Cinéma 3D/2D | 60–200 MB idle, more while encoding | high | FFmpeg uses every core while it encodes a film; idle otherwise. |
 | BorisMind | 80–300 MB | medium | The chat server stays light; the Aider agent and a running model use more CPU and memory. |
 

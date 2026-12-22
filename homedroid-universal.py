@@ -12,7 +12,7 @@ a{{color:#58a6ff;font-weight:600;text-decoration:none;font-size:1.05rem}}</style
 <div class="card"><a href="http://127.0.0.1:8800" onclick="this.href='http://'+location.hostname+':8800'">1. Panneau Principal (Port 8800)</a></div>
 <div class="card"><a href="http://127.0.0.1:8099" onclick="this.href='http://'+location.hostname+':8099'">2. Universal Device Turbo & Auto-Diagnostic (Port 8099)</a></div>
 <div class="card"><a href="http://127.0.0.1:8097" onclick="this.href='http://'+location.hostname+':8097'">3. Trading Suite Pro Multi-Courtiers (Ports 8097 / 8098)</a></div>
-<div class="card"><a href="http://127.0.0.1:8094" onclick="this.href='http://'+location.hostname+':8094'">4. Bitcoin Solo Cluster Multi-OS (Port 8094)</a></div>
+<div class="card"><a href="http://127.0.0.1:8094" onclick="this.href='http://'+location.hostname+':8094'">4. Bitcoin Solo (Port 8094)</a></div>
 <div class="card"><a href="http://127.0.0.1:8093" onclick="this.href='http://'+location.hostname+':8093'">5. Studio Cinéma 3D/2D & Atelier Facile (Port 8093)</a></div>
 <div class="card"><a href="http://127.0.0.1:8092" onclick="this.href='http://'+location.hostname+':8092'">6. Claude & Claude Code Local (Port 8092)</a></div>
 </body></html>"""
