@@ -54,6 +54,22 @@ class Config(ctx: Context) {
         get() = prefs.getBoolean("wol", false)
         set(v) = prefs.edit().putBoolean("wol", v).apply()
 
+    /** The game's shared village on the home network (see [Village]). Off until the user turns it on. */
+    var villageEnabled: Boolean
+        get() = prefs.getBoolean("village", false)
+        set(v) = prefs.edit().putBoolean("village", v).apply()
+
+    /** Whether the on-phone model may answer the players' questions to the villagers. */
+    var villageAi: Boolean
+        get() = prefs.getBoolean("village_ai", false)
+        set(v) = prefs.edit().putBoolean("village_ai", v).apply()
+
+    /** The code players type to enter, made on first use; "" while the keystore can't be read. */
+    var villageCode: String
+        get() = secrets.get("village_code")
+            ?: if (secrets.unreadable("village_code")) "" else VillageCryptoCore.newCode().also { secrets.put("village_code", it) }
+        set(v) = secrets.put("village_code", v)
+
     /** Battery guard (see [BatteryGuard]): switches a smart plug to keep the battery between two levels. */
     var batteryGuardEnabled: Boolean
         get() = prefs.getBoolean("battery_guard", false)

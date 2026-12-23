@@ -1177,6 +1177,7 @@ html[data-skin^="el-capitane"] * { scrollbar-width: thin; scrollbar-color: color
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></symbol>
+  <symbol id="i-village" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5h4v5"/></symbol>
   <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2"/></symbol>
   <symbol id="i-memory" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
   <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
@@ -1272,6 +1273,7 @@ html[data-skin^="el-capitane"] * { scrollbar-width: thin; scrollbar-color: color
         <a title="Cluster" href="#cluster" data-tab="cluster"><svg class="i"><use href="#i-cluster"/></svg><span class="nav-label">Cluster</span><span class="count hidden" data-pairdot title="A phone asks to join"></span></a>
         <a title="Desktop & MacroPads" href="#desktop" data-tab="desktop"><svg class="i"><use href="#i-desktop"/></svg><span class="nav-label">Desktop &amp; MacroPads</span></a>
         <a title="Battery guard" href="#battery" data-tab="battery"><svg class="i"><use href="#i-battery"/></svg><span class="nav-label">Battery guard</span></a>
+        <a title="Game village" href="#village" data-tab="village"><svg class="i"><use href="#i-village"/></svg><span class="nav-label">Game village</span></a>
       </div></div>
       <div class="ng" data-group="intelligence"><div class="nav-group" id="ng-intelligence">Intelligence</div><div class="ng-items" role="group" aria-labelledby="ng-intelligence">
         <a title="AI" href="#ai" data-tab="ai"><svg class="i"><use href="#i-sparkle"/></svg><span class="nav-label">AI</span></a>
@@ -1757,6 +1759,11 @@ html[data-skin^="el-capitane"] * { scrollbar-width: thin; scrollbar-color: color
       <div class="page-head"><div class="grow"><h1 id="bgTitle">Battery guard</h1><div class="sub" id="bgSub">For a phone that stays plugged in: a smart plug switches the charger so the battery stays between two levels instead of sitting at 100%.</div></div></div>
       <div class="stack"><div id="bgHead"><div class="card pad"><div class="skeleton" style="height:18px;width:50%"></div></div></div>
         <div id="bgPlug"></div><div id="bgHow"></div></div>
+    </section>
+    <section data-view="village" class="hidden">
+      <div class="page-head"><div class="grow"><h1 id="gvTitle">Game village</h1><div class="sub" id="gvSub">The shared village of the game La Traque, for up to four players on this Wi-Fi. No Internet needed.</div></div></div>
+      <div class="stack"><div id="gvHead"><div class="card pad"><div class="skeleton" style="height:18px;width:50%"></div></div></div>
+        <div id="gvJoin"></div><div id="gvWorks"></div><div id="gvHow"></div></div>
     </section>
   </main>
 
@@ -2501,7 +2508,7 @@ const MODULE_LOGOS = new Set([
 ]);
 const MODULE_GLYPHS = new Map([
   ['ai', 'sparkle'], ['aria2', 'download'], ['camera', 'camera'], ['n8n', 'flow'], ['network', 'net'],
-  ['repeater', 'wifi'], ['solver', 'shield'], ['ssh', 'terminal'], ['tunnel', 'cloud'],
+  ['repeater', 'wifi'], ['solver', 'shield'], ['village', 'village'], ['ssh', 'terminal'], ['tunnel', 'cloud'],
   ['web', 'globe'], ['wol', 'power'],
 ]);
 const VIDEO_GUIDES = {tailscale: 'remote-access', tunnel: 'remote-access', adguard: 'adguard', mail: 'mail', stalwart: 'mail', prowlarr: 'media-automation', radarr: 'media-automation', sonarr: 'media-automation', seerr: 'media-automation', ai: 'ai', repeater: 'wifi-repeater', mcp: 'mcp', desktop: 'desktop'};
@@ -2552,6 +2559,12 @@ function moduleAvatar(id) {
   return `<span class="avatar module-avatar" aria-hidden="true">${icon(MODULE_GLYPHS.get(id) || 'modules')}</span>`;
 }
 const localizedModules = {
+  village: {
+    en: {name: 'Game village', description: 'Hosts the shared village of the game La Traque for up to four players on this Wi-Fi: common works and villagers who answer. No Internet needed.', note: 'Idle until someone plays. The AI answers use the on-phone model, one question at a time.', open: 'Open', setUp: 'Set up'},
+    'pt-BR': {name: 'Vila do jogo', description: 'Hospeda a vila compartilhada do jogo La Traque para até quatro jogadores neste Wi-Fi: obras em comum e moradores que respondem. Não precisa de Internet.', note: 'Parada até alguém jogar. As respostas da IA usam o modelo do telefone, uma pergunta por vez.', open: 'Abrir', setUp: 'Configurar'},
+    ar: {name: 'قرية اللعبة', description: 'تستضيف القرية المشتركة للعبة La Traque لأربعة لاعبين كحد أقصى على شبكة Wi-Fi هذه: أشغال مشتركة وسكان يجيبون. لا حاجة إلى الإنترنت.', note: 'خاملة حتى يلعب أحد. تستخدم إجابات الذكاء الاصطناعي نموذج الهاتف، سؤالًا واحدًا في كل مرة.', open: 'فتح', setUp: 'إعداد'},
+    ru: {name: 'Деревня игры', description: 'Общая деревня игры La Traque для четырёх игроков в этой сети Wi-Fi: совместные стройки и жители, которые отвечают. Интернет не нужен.', note: 'Простаивает, пока никто не играет. Ответы ИИ даёт модель на телефоне, по одному вопросу.', open: 'Открыть', setUp: 'Настроить'},
+  },
   battery: {
     en: {name: 'Battery guard', description: 'For a phone that stays plugged in: switches a smart plug so the battery stays between two levels instead of sitting at 100%.', note: 'Checks the battery once a minute and sends one request when the plug has to switch.', open: 'Open', setUp: 'Set up'},
     'pt-BR': {name: 'Proteção da bateria', description: 'Para um telefone que fica sempre na tomada: liga e desliga uma tomada inteligente para a bateria ficar entre dois níveis, em vez de parada em 100%.', note: 'Verifica a bateria uma vez por minuto e envia uma requisição quando a tomada precisa alternar.', open: 'Abrir', setUp: 'Configurar'},
@@ -3581,6 +3594,7 @@ function modCard(x) {
       ${x.id === 'ai' && x.enabled ? `<a class="btn sm" href="#ai">${icon('sparkle')}Open AI</a>` : ''}
       ${x.id === 'wol' && x.enabled ? `<a class="btn sm" href="#wol">${icon('power')}Open</a>` : ''}
       ${x.id === 'battery' ? `<a class="btn sm" lang="${locale}" href="#battery">${icon('battery')}${esc(x.enabled ? localized.open : localized.setUp)}</a>` : ''}
+      ${x.id === 'village' ? `<a class="btn sm" lang="${locale}" href="#village">${icon('village')}${esc(x.enabled ? localized.open : localized.setUp)}</a>` : ''}
       ${x.id === 'solver' && x.enabled ? `<button class="btn ghost sm" data-act="logs" data-svc="solver" data-name="${esc(x.name)}">${icon('logs')}Logs</button>` : ''}
       ${needsLogin ? `<button class="btn primary sm" lang="${locale}" data-act="setupAppLogin" data-id="${esc(x.id)}" ${busy ? 'disabled' : ''}>${icon('key')}${esc(loginCopy.button)}</button>` : ''}
       ${openable ? `<a class="btn sm" href="${appUrl(x.port)}" target="_blank" rel="noopener">${icon('external')}Open</a>` : ''}
@@ -9052,6 +9066,177 @@ Object.assign(ACT, {
   },
 });
 registerPage('battery', renderBattery, 5000);
+
+// ---- Game village helpers --------------------------------------------------------------
+// Pure logic and the language catalogue for the Game village page (no DOM).
+// tests/game-village.test.cjs runs this section on its own.
+/** Every sentence of the page, per browser language: the dashboard's four and French, the game's own. */
+const gameVillageCopy = {
+  en: {
+    nav: 'Game village', title: 'Game village', sub: 'The shared village of the game La Traque, for up to four players on this Wi-Fi. No Internet needed.',
+    stOff: 'Off', stOpen: 'Open', stWaiting: 'Waiting',
+    switchLabel: 'Game village on', headline: 'A village up to four players build together', sumOff: 'Off. Nothing listens, and nobody can join.',
+    sumOpen: 'Open on this Wi-Fi. {online} of {total} players are here now.', whyWifi: 'Not on a home network. Connect this phone to Wi-Fi and the village opens by itself.', whyPort: 'Port {port} is used by another app. Homedroid tries again every few seconds.',
+    whyLocked: 'The code can’t be read yet. Unlock the phone, then make a new code if this message stays.', whyData: 'The village could not start. Homedroid tries again every few seconds.', whySoon: 'Opening…',
+    joinTitle: 'To join', joinHint: 'In the game, open the shared village, then type this address and this code.', address: 'Address',
+    code: 'Code', copy: 'Copy', copied: 'Code copied',
+    newCode: 'New code', askTitle: 'Make a new code?', askText: 'The old one stops working at once. Players keep their place and their money, but have to type the new code.',
+    askConfirm: 'New code', cancel: 'Cancel', toastCode: 'New code ready',
+    aiLabel: 'Villagers answer with the phone’s AI', aiOn: 'The model on this phone writes short answers, checked before anyone sees them. It gets the question and nothing else from this phone.', aiOff: 'Off. The game answers with its own written lines.',
+    aiNone: 'No model is running on this phone, so the game uses its own written lines. Start one in AI.', playersTitle: 'Players', playersNone: 'Nobody has joined yet.',
+    here: 'here now', invested: '{sum} F invested', remove: 'Free the place',
+    askRemoveTitle: 'Free the place of {name}?', askRemoveText: 'Their share of the village is given up. They can come back as a new player.', toastRemoved: 'Place freed',
+    worksTitle: 'Common works', worksGain: 'The village earns {sum} F per hour, charges paid.', wFunding: '{paid} of {cost} F',
+    wBuilding: 'Being built', wRunning: 'Running', howTitle: 'How it works',
+    how1: 'Each player pays into the works from the game. Once finished, a work earns money even when nobody plays, for one day of absence at most. Everyone takes a share in proportion to what they paid.', how2: 'Everything between the game and this phone is encrypted with the code. After five wrong codes, a device waits 15 minutes.', how3: 'The village listens on your home network only: not on mobile data, a VPN or the tunnel. Players can’t open this dashboard or see your files.',
+    toastOn: 'The village is open', toastOff: 'The village is closed', error: 'That didn’t work: {error}',
+  },
+  'pt-BR': {
+    nav: 'Vila do jogo', title: 'Vila do jogo', sub: 'A vila compartilhada do jogo La Traque, para até quatro jogadores neste Wi-Fi. Não precisa de Internet.',
+    stOff: 'Desligada', stOpen: 'Aberta', stWaiting: 'Aguardando',
+    switchLabel: 'Vila do jogo ligada', headline: 'Uma vila construída por até quatro jogadores', sumOff: 'Desligada. Nada escuta e ninguém pode entrar.',
+    sumOpen: 'Aberta neste Wi-Fi. {online} de {total} jogadores estão aqui agora.', whyWifi: 'Fora da rede de casa. Conecte este telefone ao Wi-Fi e a vila abre sozinha.', whyPort: 'A porta {port} está em uso por outro app. O Homedroid tenta de novo a cada poucos segundos.',
+    whyLocked: 'O código ainda não pode ser lido. Desbloqueie o telefone e crie um novo código se esta mensagem continuar.', whyData: 'A vila não conseguiu iniciar. O Homedroid tenta de novo a cada poucos segundos.', whySoon: 'Abrindo…',
+    joinTitle: 'Para entrar', joinHint: 'No jogo, abra a vila compartilhada e digite este endereço e este código.', address: 'Endereço',
+    code: 'Código', copy: 'Copiar', copied: 'Código copiado',
+    newCode: 'Novo código', askTitle: 'Criar um novo código?', askText: 'O antigo para de funcionar na hora. Os jogadores mantêm o lugar e o dinheiro, mas precisam digitar o novo código.',
+    askConfirm: 'Novo código', cancel: 'Cancelar', toastCode: 'Novo código pronto',
+    aiLabel: 'Os moradores respondem com a IA do telefone', aiOn: 'O modelo deste telefone escreve respostas curtas, verificadas antes de aparecer. Ele recebe a pergunta e nada mais deste telefone.', aiOff: 'Desligado. O jogo responde com as próprias frases escritas.',
+    aiNone: 'Nenhum modelo está rodando neste telefone, então o jogo usa as próprias frases. Inicie um em AI.', playersTitle: 'Jogadores', playersNone: 'Ninguém entrou ainda.',
+    here: 'aqui agora', invested: '{sum} F investidos', remove: 'Liberar o lugar',
+    askRemoveTitle: 'Liberar o lugar de {name}?', askRemoveText: 'A parte dessa pessoa na vila será perdida. Ela pode voltar como novo jogador.', toastRemoved: 'Lugar liberado',
+    worksTitle: 'Obras em comum', worksGain: 'A vila ganha {sum} F por hora, com os custos pagos.', wFunding: '{paid} de {cost} F',
+    wBuilding: 'Em obras', wRunning: 'Funcionando', howTitle: 'Como funciona',
+    how1: 'Cada jogador paga pelas obras dentro do jogo. Uma obra pronta rende mesmo quando ninguém joga, por no máximo um dia de ausência. Cada um retira uma parte proporcional ao que pagou.', how2: 'Tudo entre o jogo e este telefone é criptografado com o código. Depois de cinco códigos errados, um aparelho espera 15 minutos.', how3: 'A vila escuta só na rede de casa: nem dados móveis, nem VPN, nem túnel. Os jogadores não podem abrir este painel nem ver seus arquivos.',
+    toastOn: 'A vila está aberta', toastOff: 'A vila está fechada', error: 'Não funcionou: {error}',
+  },
+  ar: {
+    nav: 'قرية اللعبة', title: 'قرية اللعبة', sub: 'القرية المشتركة للعبة La Traque، لأربعة لاعبين كحد أقصى على شبكة Wi-Fi هذه. لا حاجة إلى الإنترنت.',
+    stOff: 'متوقفة', stOpen: 'مفتوحة', stWaiting: 'في الانتظار',
+    switchLabel: 'تشغيل قرية اللعبة', headline: 'قرية يبنيها أربعة لاعبين كحد أقصى', sumOff: 'متوقفة. لا شيء يستمع ولا يمكن لأحد الدخول.',
+    sumOpen: 'مفتوحة على شبكة Wi-Fi هذه. اللاعبون الموجودون الآن: {online} من {total}.', whyWifi: 'الهاتف ليس على شبكة منزلية. صِله بشبكة Wi-Fi وستُفتح القرية وحدها.', whyPort: 'المنفذ {port} يستخدمه تطبيق آخر. يحاول Homedroid من جديد كل بضع ثوانٍ.',
+    whyLocked: 'لا يمكن قراءة الرمز بعد. افتح قفل الهاتف، ثم أنشئ رمزًا جديدًا إذا بقيت هذه الرسالة.', whyData: 'تعذّر تشغيل القرية. يحاول Homedroid من جديد كل بضع ثوانٍ.', whySoon: 'جارٍ الفتح…',
+    joinTitle: 'للدخول', joinHint: 'في اللعبة، افتح القرية المشتركة ثم اكتب هذا العنوان وهذا الرمز.', address: 'العنوان',
+    code: 'الرمز', copy: 'نسخ', copied: 'تم نسخ الرمز',
+    newCode: 'رمز جديد', askTitle: 'إنشاء رمز جديد؟', askText: 'يتوقف الرمز القديم فورًا. يحتفظ اللاعبون بأماكنهم وأموالهم، لكن عليهم كتابة الرمز الجديد.',
+    askConfirm: 'رمز جديد', cancel: 'إلغاء', toastCode: 'الرمز الجديد جاهز',
+    aiLabel: 'السكان يجيبون بالذكاء الاصطناعي للهاتف', aiOn: 'يكتب نموذج هذا الهاتف إجابات قصيرة تُفحص قبل أن يراها أحد. يصله السؤال فقط ولا شيء آخر من هذا الهاتف.', aiOff: 'متوقف. تجيب اللعبة بجملها المكتوبة مسبقًا.',
+    aiNone: 'لا يعمل أي نموذج على هذا الهاتف، لذلك تستخدم اللعبة جملها المكتوبة. شغّل واحدًا في AI.', playersTitle: 'اللاعبون', playersNone: 'لم يدخل أحد بعد.',
+    here: 'هنا الآن', invested: 'استثمر {sum} F', remove: 'إخلاء المكان',
+    askRemoveTitle: 'إخلاء مكان {name}؟', askRemoveText: 'ستضيع حصته من القرية. يمكنه العودة كلاعب جديد.', toastRemoved: 'أُخلي المكان',
+    worksTitle: 'الأشغال المشتركة', worksGain: 'تكسب القرية {sum} F في الساعة بعد دفع التكاليف.', wFunding: '{paid} من {cost} F',
+    wBuilding: 'قيد البناء', wRunning: 'تعمل', howTitle: 'كيف تعمل',
+    how1: 'يدفع كل لاعب للأشغال من داخل اللعبة. عند اكتمالها تكسب المال حتى عندما لا يلعب أحد، ليوم غياب واحد كحد أقصى. يأخذ كل واحد حصة بقدر ما دفع.', how2: 'كل ما يمر بين اللعبة وهذا الهاتف مشفّر بالرمز. بعد خمسة رموز خاطئة ينتظر الجهاز 15 دقيقة.', how3: 'تستمع القرية على شبكة المنزل فقط: لا بيانات الهاتف ولا VPN ولا النفق. لا يمكن للاعبين فتح لوحة التحكم هذه ولا رؤية ملفاتك.',
+    toastOn: 'القرية مفتوحة', toastOff: 'القرية مغلقة', error: 'لم ينجح ذلك: {error}',
+  },
+  ru: {
+    nav: 'Деревня игры', title: 'Деревня игры', sub: 'Общая деревня игры La Traque для четырёх игроков в этой сети Wi-Fi. Интернет не нужен.',
+    stOff: 'Выключена', stOpen: 'Открыта', stWaiting: 'Ожидание',
+    switchLabel: 'Деревня игры включена', headline: 'Деревня, которую строят до четырёх игроков', sumOff: 'Выключена. Ничего не слушает, войти нельзя.',
+    sumOpen: 'Открыта в этой сети Wi-Fi. Игроков сейчас: {online} из {total}.', whyWifi: 'Нет домашней сети. Подключите телефон к Wi-Fi, и деревня откроется сама.', whyPort: 'Порт {port} занят другим приложением. Homedroid повторяет попытку каждые несколько секунд.',
+    whyLocked: 'Код пока нельзя прочитать. Разблокируйте телефон и создайте новый код, если сообщение не исчезнет.', whyData: 'Деревня не запустилась. Homedroid повторяет попытку каждые несколько секунд.', whySoon: 'Открывается…',
+    joinTitle: 'Как войти', joinHint: 'В игре откройте общую деревню и введите этот адрес и этот код.', address: 'Адрес',
+    code: 'Код', copy: 'Копировать', copied: 'Код скопирован',
+    newCode: 'Новый код', askTitle: 'Создать новый код?', askText: 'Старый сразу перестанет работать. Игроки сохранят место и деньги, но должны будут ввести новый код.',
+    askConfirm: 'Новый код', cancel: 'Отмена', toastCode: 'Новый код готов',
+    aiLabel: 'Жители отвечают с помощью ИИ телефона', aiOn: 'Модель на этом телефоне пишет короткие ответы, они проверяются до показа. Она получает вопрос и больше ничего с этого телефона.', aiOff: 'Выключено. Игра отвечает своими готовыми фразами.',
+    aiNone: 'На телефоне не запущена модель, поэтому игра использует свои готовые фразы. Запустите модель в разделе AI.', playersTitle: 'Игроки', playersNone: 'Пока никто не вошёл.',
+    here: 'сейчас здесь', invested: 'вложено {sum} F', remove: 'Освободить место',
+    askRemoveTitle: 'Освободить место игрока {name}?', askRemoveText: 'Его доля в деревне пропадёт. Он сможет вернуться как новый игрок.', toastRemoved: 'Место освобождено',
+    worksTitle: 'Общие стройки', worksGain: 'Деревня зарабатывает {sum} F в час после расходов.', wFunding: '{paid} из {cost} F',
+    wBuilding: 'Строится', wRunning: 'Работает', howTitle: 'Как это работает',
+    how1: 'Каждый игрок вкладывает деньги в стройки из игры. Готовая стройка приносит доход, даже когда никто не играет, но не больше чем за день отсутствия. Каждый забирает долю по своему вкладу.', how2: 'Всё между игрой и этим телефоном зашифровано кодом. После пяти неверных кодов устройство ждёт 15 минут.', how3: 'Деревня слушает только домашнюю сеть: не мобильные данные, не VPN и не туннель. Игроки не могут открыть эту панель или увидеть ваши файлы.',
+    toastOn: 'Деревня открыта', toastOff: 'Деревня закрыта', error: 'Не получилось: {error}',
+  },
+  fr: {
+    nav: 'Village du jeu', title: 'Village du jeu', sub: 'Le village partagé du jeu La Traque, pour quatre joueurs au plus sur ce Wi-Fi. Sans Internet.',
+    stOff: 'Éteint', stOpen: 'Ouvert', stWaiting: 'En attente',
+    switchLabel: 'Village du jeu allumé', headline: 'Un village à bâtir à quatre au plus', sumOff: 'Éteint. Rien n’écoute, et personne ne peut entrer.',
+    sumOpen: 'Ouvert sur ce Wi-Fi. {online} joueur(s) sur {total} en ce moment.', whyWifi: 'Pas de réseau de la maison. Connecte ce téléphone au Wi-Fi et le village s’ouvrira tout seul.', whyPort: 'Le port {port} est pris par une autre application. Homedroid réessaie toutes les quelques secondes.',
+    whyLocked: 'Le code n’est pas encore lisible. Déverrouille le téléphone, puis crée un nouveau code si ce message reste.', whyData: 'Le village n’a pas pu démarrer. Homedroid réessaie toutes les quelques secondes.', whySoon: 'Ouverture…',
+    joinTitle: 'Pour entrer', joinHint: 'Dans le jeu, ouvre le village partagé, puis tape cette adresse et ce code.', address: 'Adresse',
+    code: 'Code', copy: 'Copier', copied: 'Code copié',
+    newCode: 'Nouveau code', askTitle: 'Créer un nouveau code ?', askText: 'L’ancien ne marchera plus. Les joueurs gardent leur place et leur argent, mais devront taper le nouveau code.',
+    askConfirm: 'Nouveau code', cancel: 'Annuler', toastCode: 'Nouveau code prêt',
+    aiLabel: 'Les habitants répondent avec l’IA du téléphone', aiOn: 'Le modèle de ce téléphone écrit des réponses courtes, vérifiées avant d’être montrées. Il reçoit la question, et rien d’autre de ce téléphone.', aiOff: 'Éteint. Le jeu répond avec ses propres phrases, écrites d’avance.',
+    aiNone: 'Aucun modèle ne tourne sur ce téléphone : le jeu utilise ses propres phrases. Démarres-en un dans AI.', playersTitle: 'Joueurs', playersNone: 'Personne n’est encore entré.',
+    here: 'ici en ce moment', invested: '{sum} F versés', remove: 'Libérer la place',
+    askRemoveTitle: 'Libérer la place de {name} ?', askRemoveText: 'Sa part du village sera perdue. Cette personne pourra revenir comme nouveau joueur.', toastRemoved: 'Place libérée',
+    worksTitle: 'Chantier commun', worksGain: 'Le village gagne {sum} F par heure, charges payées.', wFunding: '{paid} F sur {cost}',
+    wBuilding: 'En travaux', wRunning: 'En marche', howTitle: 'Comment ça marche',
+    how1: 'Chacun verse de l’argent depuis le jeu. Un chantier terminé rapporte même quand personne ne joue, pendant un jour d’absence au plus. Chacun prend une part selon ce qu’il a versé.', how2: 'Tout ce qui passe entre le jeu et ce téléphone est chiffré avec le code. Après cinq mauvais codes, un appareil attend 15 minutes.', how3: 'Le village n’écoute que sur le réseau de la maison : ni données mobiles, ni VPN, ni tunnel. Les joueurs ne peuvent ni ouvrir ce tableau de bord ni voir tes fichiers.',
+    toastOn: 'Le village est ouvert', toastOff: 'Le village est fermé', error: 'Ça n’a pas marché : {error}',
+  },
+};
+const gvFill = (text, values) => text.replace(/\{(\w+)\}/g, (all, k) => k in values ? String(values[k]) : all);
+/** The page's language for a browser language. */
+const gvLanguage = language => /^fr(?:-|$)/i.test(language) ? 'fr' : /^pt(?:-|$)/i.test(language) ? 'pt-BR' : /^ar(?:-|$)/i.test(language) ? 'ar' : /^ru(?:-|$)/i.test(language) ? 'ru' : 'en';
+/** How each state of GET /api/village is shown: a badge class and its catalogue key. */
+const GV_STATES = {stopped: {badge: '', label: 'stOff'}, running: {badge: 'running', label: 'stOpen'}, waiting: {badge: 'starting', label: 'stWaiting'}};
+const GV_TROUBLE = {wifi: 'whyWifi', port: 'whyPort', locked: 'whyLocked', data: 'whyData'};
+const GV_WORKS = {funding: 'wFunding', building: 'wBuilding', running: 'wRunning'};
+/** One sentence about how the village is doing. */
+function gvSummary(s, c) {
+  if (s.state === 'stopped') return c.sumOff;
+  if (s.state === 'running') return gvFill(c.sumOpen, {online: s.players.filter(p => p.online).length, total: s.players.length});
+  return gvFill(c[GV_TROUBLE[s.trouble] || 'whySoon'], {port: s.port});
+}
+const gvMoney = n => String(Math.round(n * 10) / 10);
+// ---- End game village helpers ----------------------------------------------------------
+
+// ---- Game village ----------------------------------------------------------------------
+// The shared village of the game: a switch, the address and code to type in the game, who is in.
+// The code is shown because it is meant to be read out to the players; names come from them, so they are escaped.
+const gv = {s: null};
+const gvLocale = gvLanguage(navigator.language || ''), gvCopy = gameVillageCopy[gvLocale];
+function gvChrome() {
+  const view = $('section[data-view="village"]'), nav = $('a[data-tab="village"]');
+  view.lang = nav.lang = gvLocale; view.dir = gvLocale === 'ar' ? 'rtl' : 'ltr';
+  nav.title = gvCopy.nav; $('.nav-label', nav).textContent = gvCopy.nav;
+  $('#gvTitle').textContent = gvCopy.title; $('#gvSub').textContent = gvCopy.sub;
+}
+gvChrome();
+async function renderVillage() { gv.s = await api('village'); drawVillage(); }
+function drawVillage() {
+  const s = gv.s, c = gvCopy, st = GV_STATES[s.state] || GV_STATES.stopped, on = s.state === 'running';
+  setHTML($('#gvHead'), `<div class="card pad stack"><div class="row" style="gap:12px;flex-wrap:wrap"><div class="avatar" style="background:var(--accent-soft);color:var(--accent)">${icon('village')}</div>
+    <div class="grow" style="flex:1 1 180px"><div class="title" style="font-size:var(--text-lg);font-weight:650">${esc(c.headline)}</div>
+      <div class="hint">${esc(gvSummary(s, c))}</div></div>
+    <span class="badge ${st.badge}">${esc(c[st.label])}</span>${switchBtn('gvToggle', s.enabled, c.switchLabel)}</div>
+    <div class="row" style="gap:12px;flex-wrap:wrap"><div class="grow" style="flex:1 1 180px"><div class="title">${esc(c.aiLabel)}</div>
+      <div class="hint">${esc(!s.ai ? c.aiOff : s.aiRunning ? c.aiOn : c.aiNone)}</div></div>${switchBtn('gvAi', s.ai, c.aiLabel)}</div></div>`);
+  const line = (label, value) => `<div class="row" style="gap:12px;flex-wrap:wrap"><span class="hint" style="flex:0 0 90px">${esc(label)}</span><bdi class="mono" dir="ltr" style="font-size:var(--text-lg);font-weight:650">${esc(value)}</bdi></div>`;
+  setHTML($('#gvJoin'), s.enabled ? `<div class="card pad stack"><div><h3 style="margin:0 0 2px">${esc(c.joinTitle)}</h3><div class="hint">${esc(c.joinHint)}</div></div>
+    ${s.address ? line(c.address, s.address) : ''}${s.code ? line(c.code, s.code) : ''}
+    <div class="row" style="gap:8px;flex-wrap:wrap">${s.code ? `<button class="btn sm" data-act="gvCopyCode">${icon('copy')}${esc(c.copy)}</button>` : ''}
+      <button class="btn ghost sm" data-act="gvNewCode">${icon('restart')}${esc(c.newCode)}</button></div></div>` : '');
+  const player = p => `<div class="row" style="gap:12px;flex-wrap:wrap"><span class="dot ${p.online ? 'running' : ''}"></span><span class="grow ellipsis" style="min-width:0"><bdi>${esc(p.name)}</bdi>${p.online ? ` <span class="hint">${esc(c.here)}</span>` : ''}</span>
+    <span class="hint">${esc(gvFill(c.invested, {sum: p.invested}))}</span><button class="btn ghost sm" data-act="gvRemove" data-n="${Number(p.number)}">${icon('trash')}${esc(c.remove)}</button></div>`;
+  const work = w => `<div class="row" style="gap:12px"><span class="grow ellipsis" lang="fr" style="min-width:0">${esc(w.title)}</span><span class="hint">${esc(gvFill(c[GV_WORKS[w.state] || 'wFunding'], {paid: w.paid, cost: w.cost}))}</span></div>`;
+  setHTML($('#gvWorks'), on ? `<div class="card pad stack"><h3 style="margin:0">${esc(c.playersTitle)}</h3>${s.players.length ? s.players.map(player).join('') : `<div class="hint">${esc(c.playersNone)}</div>`}
+    <h3 style="margin:8px 0 0">${esc(c.worksTitle)}</h3>${s.summary.projects.map(work).join('')}<div class="hint">${esc(gvFill(c.worksGain, {sum: gvMoney(s.summary.netPerHour)}))}</div></div>` : '');
+  setHTML($('#gvHow'), `<div class="card pad"><h3 style="margin:0 0 6px">${esc(c.howTitle)}</h3>${mailBullets([esc(c.how1), esc(c.how2), esc(c.how3)])}</div>`);
+}
+async function gvPost(path, options, done) {
+  try { gv.s = await api(path, options); if (done) toast(done); } catch (e) { toast(gvFill(gvCopy.error, {error: e.message}), true); }
+  refresh();
+}
+Object.assign(ACT, {
+  gvToggle(b) { const on = !isOn(b); setSwitch(b, on); gvPost('village', {method: 'POST', body: {enabled: on}}, on ? gvCopy.toastOn : gvCopy.toastOff); },
+  gvAi(b) { const on = !isOn(b); setSwitch(b, on); gvPost('village', {method: 'POST', body: {ai: on}}); },
+  gvCopyCode() { copyText(gv.s.code, gvCopy.copied); },
+  async gvNewCode() {
+    const c = gvCopy;
+    if (!(await ask({title: c.askTitle, text: c.askText, confirm: c.askConfirm, cancel: c.cancel, locale: gvLocale}))) return;
+    gvPost('village/code', {method: 'POST', body: {}}, c.toastCode);
+  },
+  async gvRemove(b) {
+    const c = gvCopy, p = gv.s.players.find(x => x.number === Number(b.dataset.n));
+    if (!p || !(await ask({title: gvFill(c.askRemoveTitle, {name: p.name}), text: c.askRemoveText, confirm: c.remove, cancel: c.cancel, locale: gvLocale, danger: true}))) return;
+    gvPost('village/players/' + p.number, {method: 'DELETE'}, c.toastRemoved);
+  },
+});
+registerPage('village', renderVillage, 5000);
 
 
 // ---- Diagnostics -----------------------------------------------------------------------

@@ -148,13 +148,13 @@ class Ai(context: Context) {
 
     // --- chat -----------------------------------------------------------------------------
 
-    private fun open(t: AiCore.Target, body: JSONObject): HttpURLConnection {
+    private fun open(t: AiCore.Target, body: JSONObject, withinMs: Int? = null): HttpURLConnection {
         val bytes = JSONObject(body.toString()).put("model", t.model).toString().toByteArray()
         return (URL(t.url).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = 10_000
             // A phone may take minutes to answer a long prompt.
-            readTimeout = if (t.local) 600_000 else 180_000
+            readTimeout = withinMs ?: if (t.local) 600_000 else 180_000
             doOutput = true
             setRequestProperty("Content-Type", "application/json")
             if (t.key.isNotEmpty()) setRequestProperty("Authorization", "Bearer ${t.key}")
@@ -206,6 +206,26 @@ class Ai(context: Context) {
     }
 
     /** One non-streaming chat completion, whole: the MCP agent reads its tool calls. */
+    /**
+     * A short answer from the model running on this phone, never from a cloud service, whatever
+     * the fallback is. Null when it isn't running, the phone is too hot, or [withinMs] has passed.
+     * Closing the connection makes llama.cpp stop working on it.
+     */
+    fun completeLocal(messages: JSONArray, maxTokens: Int, withinMs: Int): String? {
+        val until = System.nanoTime() + withinMs * 1_000_000L
+        val alias = localAlias ?: return null
+        val t = try { target("local/$alias") } catch (_: Exception) { return null }
+        if (!t.local || hot()) return null
+        val body = JSONObject().put("messages", messages).put("max_tokens", maxTokens).put("temperature", 0.6).put("stream", false)
+            .put("chat_template_kwargs", JSONObject().put("enable_thinking", false))
+        val left = ((until - System.nanoTime()) / 1_000_000).toInt()
+        if (left < 500) return null
+        val conn = open(t, body, left)
+        return try {
+            if (conn.responseCode == 200) AiCore.content(JSONObject(conn.inputStream.use { it.readBytes().toString(Charsets.UTF_8) })) else null
+        } catch (_: IOException) { null } finally { conn.disconnect() }
+    }
+
     fun complete(t: AiCore.Target, body: JSONObject): JSONObject {
         val conn = open(t, body)
         try {

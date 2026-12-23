@@ -206,6 +206,7 @@ the same way; see [Requirements and limitations](#requirements-and-limitations).
 | Network tools | Discovery, ping, traceroute, DNS, nmap, HTTP checks, whois, speed tests | 8800 |
 | Wake on LAN | Magic packets for saved computers | 8800 |
 | Battery guard | Switches a smart plug so a plugged-in phone's battery stays between two levels | 8800 |
+| Game village | Hosts the shared village of the game La Traque for up to four players on the same Wi-Fi | 8800, players: 8820 |
 | Cluster | Paired phones, service management and file/app moves over mutual TLS | 8801 |
 | MCP server | Assistant tools, separate token, off by default | 8800, `/mcp` |
 | Mail (Stalwart) | SMTP, IMAP and JMAP for your own domain; web admin | 2525, 2587, 4650, 9930, 8825 |
@@ -251,6 +252,7 @@ each module card, and the phone app on each app.
 | Local AI (llama.cpp) | model size + 0.3–1 GB | high | Every core while it answers, nothing in between. A 1.5B model needs about 1.5 GB in all, a 3B model about 2.5 GB. |
 | Wake on LAN | under 1 MB | low | Runs only while sending a wake-up packet. |
 | Battery guard | under 1 MB | low | Checks the battery once a minute and sends one request when the plug has to switch. |
+| Game village | under 5 MB | low | Idle until someone plays. If the AI answers for the villagers, the on-phone model works for a few seconds per question. |
 | Wi-Fi repeater | 10–30 MB | medium | Grows with the traffic of the devices on its network. |
 | Network tools | about 5 MB | low | Scans and speed tests run only when you start them. |
 | Jellyfin | 200–450 MB | high | Light when your devices play files as they are. Converting video decodes it in software and can use every core. |
@@ -663,6 +665,17 @@ dashboard shows only the host, and to change one you type it again. A request th
 answer is repeated every two minutes for as long as it takes. A plug that can't be reached
 while it is off still lets the battery run down, so prefer one on your own network. The page
 follows the browser language (English, Brazilian Portuguese, Arabic, Russian).
+
+**Game village** hosts the shared village of the game La Traque for up to four players on the
+same Wi-Fi, without Internet. It is off until you turn it on. Players type the phone's address
+and a 60-bit code shown on the page; everything between the game and the phone is encrypted and
+authenticated with keys derived from that code, and a device that gets it wrong five times waits
+15 minutes. It listens on port 8820 of the home network address only, never on mobile data, a
+VPN or the tunnel, and gives players no access to the dashboard or to files. A second switch,
+also off at first, lets the model running on this phone answer players' questions to the
+villagers: it gets the question and nothing else, is never replaced by a cloud model, has 12
+seconds, and each answer is checked before it leaves. The page follows the browser language
+(English, Brazilian Portuguese, Arabic, Russian, French).
 
 **Wake on LAN** sends magic packets to saved computers from wherever you can reach the
 dashboard. **Network tools** run on the phone: discovery, ping, traceroute, DNS, nmap, HTTP

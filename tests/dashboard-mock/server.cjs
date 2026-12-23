@@ -16,7 +16,7 @@ const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.c
 // Direct links: a dashboard menu is also served on its own path (mirrors DirectLinksCore.kt).
 // "mcp" is left out because /mcp belongs to MCP clients, not to a dashboard page.
 const TAB_PATHS = ['overview', 'modules', 'deploys', 'mail', 'files', 'databases', 'documents', 'network', 'wol',
-  'domains', 'request-logs', 'ddns', 'firewall', 'repeater', 'camera', 'cameras', 'cluster', 'desktop', 'battery', 'ai', 'ssh', 'settings'];
+  'domains', 'request-logs', 'ddns', 'firewall', 'repeater', 'camera', 'cameras', 'cluster', 'desktop', 'battery', 'village', 'ai', 'ssh', 'settings'];
 const isTabPath = pathname => TAB_PATHS.includes(pathname.replace(/\/$/, '').slice(1));
 const fail = (code, message) => { throw Object.assign(new Error(message), {code}); };
 const need = (value, message = 'Not found') => value || fail(404, message);
@@ -111,7 +111,7 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800, s
       return job(p, `Moving ${to.def.name}`, () => { to.installed = to.enabled = true; from.enabled = false; if (b.removeSource) from.installed = false; });
     }
     const core = F.CORE.find(c => c.id === id);
-    if (core || ['ai', 'camera', 'wol', 'battery', 'solver', 'network'].includes(id)) {
+    if (core || ['ai', 'camera', 'wol', 'battery', 'village', 'solver', 'network'].includes(id)) {
       if (!['enable', 'disable'].includes(action)) fail(400, 'Built-in modules can only be enabled or disabled');
       const on = action === 'enable';
       if (core) {
@@ -125,6 +125,7 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800, s
       else if (id === 'camera') p.cameraEnabled = on;
       else if (id === 'wol') p.wolEnabled = on;
       else if (id === 'battery') p.batteryGuard.enabled = on;
+      else if (id === 'village') p.village.enabled = on;
       else if (id === 'solver') p.solverEnabled = on;
       else p[id].enabled = on;
       return ok;
@@ -718,6 +719,19 @@ function createMockServer({log = console.warn, jobStepMs = 350, delayMs = 800, s
       else if (s[1] === 'login') p.tailscale.loggedOut = false;
       else if (s[1] === 'logout') p.tailscale.loggedOut = true;
       else return unknown(req, res); return send(res, ok);
+    }
+    if (s[0] === 'village') {
+      const v = p.village;
+      if (s.length === 1 && method === 'POST') { if ('enabled' in b) v.enabled = !!b.enabled; if ('ai' in b) v.ai = !!b.ai; }
+      else if (s[1] === 'code' && s.length === 2 && method === 'POST') v.code = F.villageCode();
+      else if (s[1] === 'players' && s.length === 3 && method === 'DELETE') {
+        if (!v.enabled) fail(409, 'The village is closed');
+        const i = v.players.findIndex(x => x.number === Number(s[2]));
+        if (i < 0) fail(404, 'No such player');
+        v.players.splice(i, 1);
+      }
+      else if (s.length !== 1 || method !== 'GET') return unknown(req, res);
+      return send(res, F.villageJson(p));
     }
     if (s[0] === 'battery-guard') {
       // Errors carry the same codes as BatteryGuard.kt, so the page can show them in its own language.

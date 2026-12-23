@@ -34,6 +34,7 @@ class Dashboard(private val ctx: Context) {
     private val solver = Solver(ctx, cfg)
     private val wol = WakeOnLan(ctx, cfg)
     private val batteryGuard = BatteryGuard(ctx, cfg)
+    private val village = Village(paths, cfg, ai) { name -> ctx.assets.open(name).use { it.readBytes().toString(Charsets.UTF_8) } }
     private val mail = Mail(cfg, apps, alpine)
     private val repeater = WifiRepeater.get(ctx)
     private val routines = Routines(ctx, ai)
@@ -52,6 +53,7 @@ class Dashboard(private val ctx: Context) {
         solver.start()
         routines.start()
         batteryGuard.start()
+        village.start()
         domains.start()
         ddns.start()
         repeater.resume()
@@ -66,6 +68,7 @@ class Dashboard(private val ctx: Context) {
         if (phoneInstance === this) phoneInstance = null
         routines.stop()
         batteryGuard.stop()
+        village.stop()
         repeater.suspend()
         ddns.stop()
         ai.stop()
@@ -230,6 +233,7 @@ class Dashboard(private val ctx: Context) {
             seg.firstOrNull() == "ai" -> ai.handle(r, seg.drop(1))
             seg.firstOrNull() == "wol" -> wol.handle(r, seg.drop(1))
             seg.firstOrNull() == "battery-guard" -> batteryGuard.handle(r, seg.drop(1))
+            seg.firstOrNull() == "village" -> village.handle(r, seg.drop(1))
             seg.firstOrNull() == "mail" -> mail.handle(r, seg.drop(1))
             seg.firstOrNull() == "repeater" -> repeater.handle(r, seg.drop(1))
             seg.firstOrNull() == "mcp" -> mcp.api(r, seg.drop(1), peer != null)
@@ -454,6 +458,10 @@ class Dashboard(private val ctx: Context) {
             .put("description", "For a phone that stays plugged in: switches a smart plug so the battery stays between two levels instead of sitting at 100%.")
             .put("port", 0).put("kind", "core").put("installed", true).put("enabled", cfg.batteryGuardEnabled)
             .put("state", if (cfg.batteryGuardEnabled) "ready" else "stopped"))
+        core.put(JSONObject().put("id", "village").put("name", "Game village")
+            .put("description", "Hosts the shared village of the game La Traque for up to four players on this Wi-Fi: common works and villagers who answer. No Internet needed.")
+            .put("port", 0).put("kind", "core").put("installed", true).put("enabled", cfg.villageEnabled)
+            .put("state", if (village.state == "running") "ready" else "stopped"))
         core.put(JSONObject().put("id", "solver").put("name", "Cloudflare solver")
             .put("description", "Passes Cloudflare's browser checks for Prowlarr with this phone's own WebView, so indexers behind them work. A FlareSolverr stand-in that only this phone can reach; Prowlarr and its indexers are connected to it for you.")
             .put("port", 0).put("kind", "core").put("installed", true).put("enabled", cfg.solverEnabled)
@@ -745,6 +753,11 @@ class Dashboard(private val ctx: Context) {
         if (id == "battery") {
             if (action !in setOf("enable", "disable")) return Response.error(400, "Battery guard can only be turned on or off")
             batteryGuard.setEnabled(action == "enable")
+            return Response.ok()
+        }
+        if (id == "village") {
+            if (action !in setOf("enable", "disable")) return Response.error(400, "The game village can only be turned on or off")
+            village.setEnabled(action == "enable")
             return Response.ok()
         }
         if (id == "wol") {

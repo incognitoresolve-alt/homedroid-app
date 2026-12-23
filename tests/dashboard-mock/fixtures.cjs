@@ -117,6 +117,7 @@ function createPhone({id, name, model, ips, variant = 'self', online = true, and
     metrics: {cpu: 6, cpuTemp: 41, batteryTemp: 33.5, rx: 42_000, tx: 9_000, cores: 8},
     autostart: true, memoryOnlyLogs: false, sshPort: 8022, appsDns: '',
     cameraEnabled: true, wolEnabled: self, solverEnabled: false,
+    village: {enabled: self, ai: false, code: 'K7QM-2XRT-9DHW', players: self ? [{number: 1, name: 'Kossi', invested: 260, online: true}, {number: 2, name: 'Ablavi', invested: 140, online: false}] : []},
     batteryGuard: {enabled: self, low: 30, high: 85, method: 'GET', onUrl: self ? 'http://192.168.1.50/relay/0?turn=on' : '', offUrl: self ? 'http://192.168.1.50/relay/0?turn=off' : '', last: null},
     core: {ssh: true, web: true, tunnel: false, tailscale: self},
     tunnelToken: '',
@@ -460,6 +461,8 @@ function modules(p) {
     port: 0, kind: 'core', installed: true, enabled: p.wolEnabled, state: p.wolEnabled ? 'ready' : 'stopped'});
   core.push({id: 'battery', name: 'Battery guard', description: 'For a phone that stays plugged in: switches a smart plug so the battery stays between two levels instead of sitting at 100%.',
     port: 0, kind: 'core', installed: true, enabled: p.batteryGuard.enabled, state: p.batteryGuard.enabled ? 'ready' : 'stopped'});
+  core.push({id: 'village', name: 'Game village', description: 'Hosts the shared village of the game La Traque for up to four players on this Wi-Fi: common works and villagers who answer. No Internet needed.',
+    port: 0, kind: 'core', installed: true, enabled: p.village.enabled, state: p.village.enabled ? 'ready' : 'stopped'});
   core.push({id: 'solver', name: 'Cloudflare solver', description: "Passes Cloudflare's browser checks for Prowlarr with this phone's own WebView, so indexers behind them work. A FlareSolverr stand-in that only this phone can reach; Prowlarr and its indexers are connected to it for you.",
     port: 0, kind: 'core', installed: true, enabled: p.solverEnabled, state: p.solverEnabled ? 'running' : 'stopped'});
   core.push({id: 'network', name: 'Network tools', description: 'Phone network, device discovery, DNS, TCP scans and speed tests.',
@@ -624,6 +627,18 @@ function nextRun(s) {
   return t.getTime();
 }
 
+/** A new village code: 12 base32 symbols in groups of four, as VillageCryptoCore.display writes it. */
+function villageCode() {
+  const symbols = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  return Array.from({length: 12}, () => symbols[Math.floor(Math.random() * 32)]).join('').replace(/(.{4})(?=.)/g, '$1-');
+}
+/** GET /api/village, as Village.json writes it. */
+function villageJson(p) {
+  const v = p.village;
+  return {enabled: v.enabled, state: v.enabled ? 'running' : 'stopped', trouble: '', address: v.enabled ? '192.168.1.20' : '', port: 8820, code: v.enabled ? v.code : '',
+    ai: v.ai, aiRunning: !!p.ai.enabled, players: v.enabled ? v.players : [], summary: v.enabled ? {netPerHour: 6, projects: [
+      {id: 'pompe', title: 'Pompe solaire du quartier', cost: 200, paid: 200, state: 'running'}, {id: 'sechoir', title: 'Séchoir à fruits commun', cost: 360, paid: 200, state: 'funding'}]} : null};
+}
 /** GET /api/battery-guard, with the state worked out as BatteryGuardCore.state does. */
 function batteryGuardJson(p) {
   const g = p.batteryGuard, level = p.battery, charging = p.charging, configured = !!(g.onUrl && g.offUrl);
@@ -768,6 +783,6 @@ module.exports = {
   status, services, serviceList, daemon, modules, job, diagnostics, deploys, deployJson, settings, logs, tailscaleJson,
   minecraftServer, minecraftState, minecraftLoad, minecraftVersions, MINECRAFT_PRESETS, PAPER_VERSIONS, paperJavaForVersion,
   tailscaleServeRoutes, tailscaleRouteConflicts, saveAppRoutes, FUNNEL_PORTS,
-  aiJson, aiModels, aiAlias, routinesJson, nextRun, wolJson, batteryGuardJson, maskUrl, networkJson, cameraJson, cameraState, updateJson,
+  aiJson, aiModels, aiAlias, routinesJson, nextRun, wolJson, batteryGuardJson, villageJson, villageCode, maskUrl, networkJson, cameraJson, cameraState, updateJson,
   frame, pcm, wav, crc32, serviceNames,
 };
