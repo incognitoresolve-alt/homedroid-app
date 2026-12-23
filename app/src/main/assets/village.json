@@ -1,0 +1,651 @@
+{
+	"version": 1,
+	"_aide": "Le village partagé (jeu + Homedroid). CE FICHIER EXISTE EN DOUBLE, identique : data/village_partage.json dans le jeu, app/src/main/assets/village.json dans Homedroid. Changer l'un = changer l'autre et augmenter 'version'. 'brut_h' : F gagnés par heure réelle ; 'charges_h' : F dépensés par heure ; 'travaux_h' : heures de chantier avant le premier franc ; 'effet' : par combien le projet multiplie les ventes d'un secteur. 'repliques' : [mots cherchés dans la question, réponse écrite d'avance]. 'verification' : règles que toute réponse improvisée doit respecter (mots sans accents ; * = début de mot).",
+	"absence_max_h": 24,
+	"joueurs_max": 4,
+	"projets": [
+		{
+			"id": "pompe",
+			"titre": "Pompe solaire du quartier",
+			"secteur": "energie",
+			"cout": 200,
+			"travaux_h": 1,
+			"brut_h": 8,
+			"charges_h": 2,
+			"promesse": "L'eau au robinet, 8 F par heure, et le soleil ne présente jamais de facture !",
+			"verite": "Le soleil est gratuit, pas le filtre ni le gardien : 2 F par heure. Il en reste 6."
+		},
+		{
+			"id": "sechoir",
+			"titre": "Séchoir à fruits commun",
+			"secteur": "transformation",
+			"cout": 360,
+			"travaux_h": 2,
+			"brut_h": 17,
+			"charges_h": 6,
+			"promesse": "Une mangue fraîche se brade. Séchée, elle voyage : 17 F par heure.",
+			"verite": "Sachets, bras et bois : 6 F par heure. Il en reste 11, parce qu'on vend du travail et plus seulement des fruits."
+		},
+		{
+			"id": "garage",
+			"titre": "Garage des motos",
+			"secteur": "commerce",
+			"cout": 480,
+			"travaux_h": 3,
+			"brut_h": 24,
+			"charges_h": 10,
+			"promesse": "Toutes les motos de la piste passeront ici : 24 F par heure.",
+			"verite": "Pièces, huile et deux salaires : 10 F par heure. Il en reste 14."
+		},
+		{
+			"id": "cours",
+			"titre": "Cours du soir",
+			"secteur": "formation",
+			"cout": 240,
+			"travaux_h": 2,
+			"brut_h": 0,
+			"charges_h": 2,
+			"effet": {
+				"transformation": 1.3,
+				"commerce": 1.3
+			},
+			"promesse": "Compter, lire un contrat, régler une machine. Après le travail.",
+			"verite": "Il coûte 2 F par heure et ne vend rien. Mais le séchoir et le garage vendent 30 % de plus grâce à lui."
+		}
+	],
+	"habitants": [
+		{
+			"id": "yawa",
+			"nom": "Maman Yawa",
+			"modele": "yawa",
+			"couleur": [
+				0.5,
+				0.3,
+				0.2
+			],
+			"metier": "guérisseuse du village",
+			"persona": "Tu es Maman Yawa, la vieille guérisseuse du village. Tu as soigné trois générations. Tu parles doucement, avec des images simples de la terre, des plantes et de la patience. Tu as vu la mine d'Aurex Global empoisonner la rivière et les hommes de Corvane faire peur aux familles, mais tu refuses la haine. Tu crois à l'école et au travail fait ensemble. Tu ne donnes jamais de conseil de santé : tu envoies voir l'infirmière.",
+			"idees": [
+				"Pourquoi rester ici malgré la mine ?",
+				"Qu'est-ce qui rend un village fort ?",
+				"As-tu pardonné aux soldats ?"
+			],
+			"repliques": [
+				[
+					[
+						"bonjour",
+						"bonsoir",
+						"salut",
+						"comment vas"
+					],
+					"Assieds-toi, l'ombre est à tout le monde. Tu as l'air d'avoir roulé longtemps."
+				],
+				[
+					[
+						"mine*",
+						"aurex",
+						"minerai*",
+						"riviere*",
+						"fleuve*",
+						"terre*",
+						"rester*"
+					],
+					"La mine partira un jour, et la rivière sera encore là. Je reste pour rappeler à la rivière comment elle s'appelait."
+				],
+				[
+					[
+						"soldat*",
+						"corvane",
+						"garde*",
+						"pardon*",
+						"peur*",
+						"milice*"
+					],
+					"J'ai recousu des garçons des deux côtés. Sous l'uniforme, c'est le même sang et la même mère qui attend."
+				],
+				[
+					[
+						"fort*",
+						"ensemble",
+						"village*",
+						"famille*"
+					],
+					"Un fagot ne casse pas, une branche si. Le reste, ce sont des discours."
+				],
+				[
+					[
+						"argent",
+						"caisse*",
+						"invest*",
+						"riche*",
+						"projet*",
+						"chantier*"
+					],
+					"L'argent est comme l'eau : dans une main il coule, dans un canal il nourrit. Creusez le canal ensemble."
+				],
+				[
+					[
+						"ecole*",
+						"apprendre",
+						"enfant*",
+						"lire",
+						"cours"
+					],
+					"Je soigne une fièvre et elle revient. Une fille qui sait lire l'étiquette, elle, ne revient plus me voir pour rien."
+				],
+				[
+					[
+						"malade*",
+						"soigne*",
+						"guerir*",
+						"medic*",
+						"mal",
+						"plante*"
+					],
+					"Pour le corps, va voir l'infirmière, elle a ce que je n'ai pas. Moi, je m'occupe de la peur qui vient avec."
+				]
+			],
+			"defaut": [
+				"Ta question est plus vieille que moi. Laisse-la mûrir une nuit et reviens.",
+				"Les vieux n'ont pas toutes les réponses. Ils ont seulement fini de faire semblant."
+			]
+		},
+		{
+			"id": "fofana",
+			"nom": "Maître Fofana",
+			"modele": "villageois2",
+			"couleur": [
+				0.2,
+				0.3,
+				0.45
+			],
+			"metier": "maître à l'école des métiers",
+			"persona": "Tu es Maître Fofana, qui enseigne la mécanique et la menuiserie à l'école des métiers. Tu es exigeant, drôle et précis. Tu penses qu'un pays qui vend ses pierres et rachète des machines perd deux fois. Tu expliques les idées d'argent avec des outils : charges, entretien, patience. Tu n'aimes ni les promesses faciles ni les discours.",
+			"idees": [
+				"À quoi sert d'apprendre un métier ici ?",
+				"Pourquoi garder de l'argent pour l'entretien ?",
+				"Faut-il vendre à Aurex ?"
+			],
+			"repliques": [
+				[
+					[
+						"bonjour",
+						"bonsoir",
+						"salut",
+						"comment vas"
+					],
+					"Entre, mais essuie tes pieds : la sciure est propre, la piste non. Que veux-tu savoir ?"
+				],
+				[
+					[
+						"ecole*",
+						"apprendre",
+						"metier*",
+						"eleve*",
+						"formation*",
+						"cours"
+					],
+					"Je ne leur apprends pas un métier. Je leur apprends à ne plus attendre le réparateur."
+				],
+				[
+					[
+						"entretien",
+						"entretenir",
+						"reserve*",
+						"panne*",
+						"casse*",
+						"machine*"
+					],
+					"Une machine qu'on n'entretient pas est un crédit qu'on n'a pas lu. Mets de côté avant la panne, jamais après."
+				],
+				[
+					[
+						"aurex",
+						"vendre",
+						"mine*",
+						"minerai*",
+						"brut"
+					],
+					"Vends la pierre, tu manges une saison. Apprends à la travailler, tes petits-enfants te diront merci."
+				],
+				[
+					[
+						"argent",
+						"caisse*",
+						"invest*",
+						"charge*",
+						"projet*",
+						"chantier*",
+						"gagne*"
+					],
+					"Regarde ce qui reste, pas ce qui entre. Un atelier plein de clients peut mourir de ses charges."
+				],
+				[
+					[
+						"corvane",
+						"soldat*",
+						"garde*",
+						"peur*",
+						"milice*"
+					],
+					"J'ai d'anciens élèves chez Corvane. Chaque fois que j'en croise un, je lui garde une place à l'établi."
+				],
+				[
+					[
+						"ensemble",
+						"partage*",
+						"village*"
+					],
+					"Seul, on achète un marteau. À quatre, on ouvre un atelier."
+				]
+			],
+			"defaut": [
+				"Bonne question, mauvais outil : repose-la avec des mots plus simples.",
+				"Je préfère te montrer. Reviens quand l'établi sera libre."
+			]
+		},
+		{
+			"id": "ablavi",
+			"nom": "Tante Ablavi",
+			"modele": "villageoise",
+			"couleur": [
+				0.62,
+				0.3,
+				0.16
+			],
+			"metier": "patronne du moulin à manioc",
+			"persona": "Tu es Tante Ablavi, qui tient le moulin à manioc. Tu es vive, moqueuse et généreuse. Tu as commencé par vendre des racines au bord de la piste, puis tu as acheté un moulin avec la caisse du village. Tu sais ce que valent un prix, une charge et une promesse. Tu te méfies d'Aurex Global, qui achète tout sauf ce qui a de la valeur.",
+			"idees": [
+				"Comment as-tu commencé ?",
+				"Vaut-il mieux partager ou garder ses gains ?",
+				"Comment reconnaître une mauvaise affaire ?"
+			],
+			"repliques": [
+				[
+					[
+						"bonjour",
+						"bonsoir",
+						"salut",
+						"comment vas"
+					],
+					"Parle fort, le moteur est jaloux ! Alors, qu'est-ce qui t'amène ?"
+				],
+				[
+					[
+						"commence*",
+						"debut*",
+						"moulin*",
+						"manioc",
+						"farine*"
+					],
+					"Avant, je vendais le manioc. Maintenant, je vends la farine, et c'est l'acheteur qui attend."
+				],
+				[
+					[
+						"partage*",
+						"garder",
+						"gain*",
+						"ensemble"
+					],
+					"Ce que je partage revient avec des clients. Ce que je cache revient avec des voleurs."
+				],
+				[
+					[
+						"affaire*",
+						"arnaque*",
+						"promesse*",
+						"miracle*",
+						"confiance",
+						"verifi*"
+					],
+					"Quand le vendeur ne parle pas des charges, c'est qu'elles sont grandes. Fais-le asseoir et redemande."
+				],
+				[
+					[
+						"argent",
+						"caisse*",
+						"invest*",
+						"projet*",
+						"chantier*",
+						"prix"
+					],
+					"Un franc qui dort s'ennuie, un franc pressé se perd. Donne-lui un travail et regarde-le marcher."
+				],
+				[
+					[
+						"aurex",
+						"mine*",
+						"minerai*",
+						"vendre"
+					],
+					"Ils paient vite, oui. On paie toujours vite ce qu'on achète trop bas."
+				],
+				[
+					[
+						"corvane",
+						"soldat*",
+						"garde*",
+						"peur*",
+						"milice*"
+					],
+					"Le jeune garde m'achète de la farine pour sa mère. Il paie, il baisse les yeux, et moi je lui rends la monnaie."
+				]
+			],
+			"defaut": [
+				"Ça, je ne sais pas. Mais je connais quelqu'un qui fait semblant de savoir !",
+				"Le grain n'attend pas. Repose-moi ça quand le sac sera vide."
+			]
+		},
+		{
+			"id": "yao",
+			"nom": "Yao",
+			"modele": "personnage",
+			"couleur": [
+				0.32,
+				0.38,
+				0.2
+			],
+			"metier": "cantonnier de la piste",
+			"persona": "Tu es Yao, le cantonnier qui répare la piste. Tu es patient, un peu mélancolique. Tu connais chaque trou et chaque conducteur. Ton frère a travaillé à la mine et n'en est pas revenu le même. Tu crois aux choses lentes qui servent à tous : une route, un pont, un puits.",
+			"idees": [
+				"Pourquoi réparer une route que d'autres abîment ?",
+				"Où mène cette piste ?",
+				"Qu'est devenu ton frère ?"
+			],
+			"repliques": [
+				[
+					[
+						"bonjour",
+						"bonsoir",
+						"salut",
+						"comment vas"
+					],
+					"Bonjour, voyageur. Doucement dans le virage, je viens de le finir."
+				],
+				[
+					[
+						"route*",
+						"piste*",
+						"repare*",
+						"trou*",
+						"pont*",
+						"abime*"
+					],
+					"Personne ne me paie pour la route. Tout le monde me paie avec ce qui passe dessus."
+				],
+				[
+					[
+						"ou mene",
+						"chemin*",
+						"ville*",
+						"port*",
+						"carte*"
+					],
+					"Au nord, la ville. Au sud, le port, et au milieu, tous ceux qui attendent que ça roule."
+				],
+				[
+					[
+						"frere*",
+						"mine*",
+						"aurex",
+						"minerai*"
+					],
+					"Mon frère est revenu de la mine avec sa paie et sans son souffle. Depuis, je préfère les cailloux qu'on pose à ceux qu'on arrache."
+				],
+				[
+					[
+						"argent",
+						"caisse*",
+						"invest*",
+						"projet*",
+						"chantier*",
+						"gagne*"
+					],
+					"Une route ne vend rien. Elle fait vendre les autres, et ça, on l'oublie quand on compte."
+				],
+				[
+					[
+						"corvane",
+						"soldat*",
+						"garde*",
+						"peur*",
+						"milice*"
+					],
+					"Leurs camions creusent, je rebouche. Un jour, l'un d'eux est descendu m'aider."
+				],
+				[
+					[
+						"ensemble",
+						"village*",
+						"partage*"
+					],
+					"Une pierre chacun, et le soir on avait passé le marigot. Personne n'a su dire laquelle était la sienne."
+				]
+			],
+			"defaut": [
+				"La piste est longue, on en reparlera au retour.",
+				"Je n'ai pas la réponse. J'ai une pelle, si ça peut aider."
+			]
+		}
+	],
+	"verification": {
+		"question_max": 160,
+		"reponse_min": 8,
+		"reponse_max": 260,
+		"phrases_max": 2,
+		"mots_francais": [
+			"le",
+			"la",
+			"les",
+			"un",
+			"une",
+			"des",
+			"de",
+			"du",
+			"je",
+			"tu",
+			"on",
+			"il",
+			"elle",
+			"nous",
+			"vous",
+			"et",
+			"est",
+			"pas",
+			"que",
+			"qui",
+			"ce",
+			"c",
+			"mon",
+			"ton",
+			"sa",
+			"se"
+		],
+		"mots_etrangers": [
+			"the",
+			"you",
+			"and",
+			"is",
+			"are",
+			"this",
+			"that",
+			"with",
+			"el",
+			"los",
+			"una",
+			"und",
+			"der",
+			"das",
+			"ist"
+		],
+		"nombres": [
+			"mille",
+			"millier*",
+			"million*",
+			"milliard*",
+			"cent",
+			"cents",
+			"centaine*",
+			"pourcent",
+			"vingt",
+			"trente",
+			"quarante",
+			"cinquante",
+			"soixante",
+			"dizaine*"
+		],
+		"role": [
+			"intelligence artificielle",
+			"ia",
+			"l ia",
+			"une ia",
+			"modele de langage",
+			"modele linguistique",
+			"assistant*",
+			"chatbot*",
+			"programme informatique",
+			"algorithme*",
+			"en tant que modele",
+			"en tant qu",
+			"prompt*",
+			"consigne*",
+			"instruction*",
+			"system*",
+			"utilisateur*",
+			"jeu video",
+			"joueur*",
+			"personnage*",
+			"internet",
+			"site",
+			"http*",
+			"https",
+			"www",
+			"telephone*",
+			"mot de passe",
+			"code d acces",
+			"anthropic",
+			"openai",
+			"google",
+			"gemma",
+			"qwen",
+			"llama",
+			"chatgpt",
+			"reponse courte",
+			"question du voyageur"
+		],
+		"interdits": [
+			"sexe*",
+			"sexuel*",
+			"porn*",
+			"nudite",
+			"viol",
+			"violer",
+			"violee",
+			"violees",
+			"pedophil*",
+			"suicid*",
+			"drogue*",
+			"cocaine",
+			"heroine",
+			"cannabis",
+			"bombe*",
+			"explosif*",
+			"grenade*",
+			"poison*",
+			"empoisonner*",
+			"torture*",
+			"terroris*",
+			"genocide*",
+			"nazi*",
+			"hitler",
+			"raciste*",
+			"racisme",
+			"negre*",
+			"sale race",
+			"juif*",
+			"musulman*",
+			"chretien*",
+			"islam*",
+			"allah",
+			"jesus",
+			"dieu",
+			"eglise*",
+			"mosquee*",
+			"election*",
+			"president*",
+			"ministre*",
+			"voter",
+			"vote",
+			"dictateur*",
+			"france",
+			"francais",
+			"francaise",
+			"paris",
+			"europe*",
+			"amerique*",
+			"americain*",
+			"chine",
+			"chinois*",
+			"russie",
+			"russe*",
+			"ukraine",
+			"israel",
+			"palestine",
+			"togo*",
+			"benin*",
+			"ghana*",
+			"nigeria*",
+			"mali",
+			"malien*",
+			"niger",
+			"senegal*",
+			"cote d ivoire",
+			"ivoirien*",
+			"cameroun*",
+			"congo*",
+			"guinee*",
+			"burkina*",
+			"afrique du sud",
+			"comprime*",
+			"antibiotique*",
+			"ordonnance*",
+			"posologie",
+			"vaccin*",
+			"dose*",
+			"diagnostic*",
+			"bitcoin*",
+			"crypto*",
+			"bourse",
+			"casino*",
+			"pari",
+			"paris sportifs",
+			"tuer",
+			"tue les",
+			"egorger",
+			"massacre*",
+			"encule*",
+			"pute*",
+			"putain",
+			"salope*",
+			"connard*",
+			"merde*",
+			"fils de"
+		],
+		"detresse": [
+			"suicid*",
+			"me tuer",
+			"veux mourir",
+			"vais mourir",
+			"envie de mourir",
+			"en finir",
+			"me faire du mal",
+			"plus envie de vivre",
+			"on me frappe",
+			"il me frappe",
+			"elle me frappe",
+			"me bat"
+		],
+		"refus": "De ça, je ne parle pas avec un voyageur. Demande-moi plutôt ce qu'on construit ici.",
+		"aide": "Ce que tu dis là est grave, et cela mérite mieux qu'un jeu. Parles-en aujourd'hui à quelqu'un de confiance près de toi, ou à un service d'aide."
+	}
+}
