@@ -205,7 +205,6 @@ class Ai(context: Context) {
         return AiCore.content(complete(t, body)) to t
     }
 
-    /** One non-streaming chat completion, whole: the MCP agent reads its tool calls. */
     /**
      * A short answer from the model running on this phone, never from a cloud service, whatever
      * the fallback is. Null when it isn't running, the phone is too hot, or [withinMs] has passed.
@@ -226,6 +225,7 @@ class Ai(context: Context) {
         } catch (_: IOException) { null } finally { conn.disconnect() }
     }
 
+    /** One non-streaming chat completion, whole: the MCP agent reads its tool calls. */
     fun complete(t: AiCore.Target, body: JSONObject): JSONObject {
         val conn = open(t, body)
         try {
